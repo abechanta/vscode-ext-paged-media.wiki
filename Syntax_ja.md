@@ -72,7 +72,29 @@
     &lt;p css-module="green"&gt;Use the css-module green on this paragraph.&lt;/p&gt;
 </pre>
 
-## markdown-it-div
+## ブロック要素のグループ化（フェンストブロック）
+
+１つ以上のブロック要素をコロン３つのフェンスで括ると、グループ化して１つのブロック要素として扱われます。
+
+※ これだけでは見た目の変化はありませんが、「CSS インライン属性」と併用することができます。
+
+参考: https://www.npmjs.com/package/markdown-it-div
+
+- サンプル入力
+
+    <pre>
+    ::: #warning
+    *here be dragons*
+    :::
+</pre>
+
+- 出力
+
+    <pre>
+    &lt;div id="warning"&gt;
+    &lt;em>here be dragons&lt;/em&gt;
+    &lt;/div&gt;
+</pre>
 
 ## markdown-it-footnote-conventional
 
