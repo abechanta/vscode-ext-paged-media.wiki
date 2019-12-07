@@ -168,10 +168,351 @@
 
 ## markdown-it-include
 
-## markdown-it-kbd
+## キーストローク
 
-## markdown-it-multimd-table
+インライン要素を二重角括弧で括ると、キーストロークとして解釈されます。
 
-## markdown-it-ruby
+参考: https://www.npmjs.com/package/markdown-it-kbd
+
+- サンプル入力
+
+    <pre>
+    [[x]]
+</pre>
+
+- 出力
+
+    <pre>
+    &lt;kbd&gt;x&lt;/kbd&gt;
+</pre>
+
+## テーブル
+
+同数のパイプを連続する複数の行に配置すると、テーブル（表）として解釈されます（一部は省略可能です）。
+テーブルは「セル」「ヘッダー（表見出し）」「キャプション」から構成されます（一部は省略可能です）。
+
+セルにはインライン要素を格納することができます。
+行末にバックスラッシュを追加することで、複数行に渡るインライン要素も表現できます。
+パイプを連続させることで、セルの横連結（セルスパン）を表現できます。
+セルにハットを２つ配置すると、セルの縦連結（ロースパン）を表現できます。
+
+参考: https://www.npmjs.com/package/markdown-it-multimd-table
+
+参考: http://fletcher.github.io/MultiMarkdown-5/tables
+
+- サンプル入力
+
+    <pre>
+    |             |          Grouping           ||
+    First Header  | Second Header | Third Header |
+     ------------ | :-----------: | -----------: |
+    Content       |          *Long Cell*        ||
+    Content       |   **Cell**    |         Cell |
+                                                  
+    New section   |     More      |         Data |
+    And more      | With an escaped '\\|'       ||
+    [Prototype table]                             
+</pre>
+
+- 出力
+
+    <pre>
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;&lt;/th&gt;
+                &lt;th colspan="2"&gt;Grouping&lt;/th&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;th&gt;First Header&lt;/th&gt;
+                &lt;th&gt;Second Header&lt;/th&gt;
+                &lt;th&gt;Third Header&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Content&lt;/td&gt;
+                &lt;td colspan="2"&gt;&lt;em&gt;Long Cell&lt;/em&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Content&lt;/td&gt;
+                &lt;td&gt;&lt;strong&gt;Cell&lt;/strong&gt;&lt;/td&gt;
+                &lt;td&gt;Cell&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;New section&lt;/td&gt;
+                &lt;td&gt;More&lt;/td&gt;
+                &lt;td&gt;Data&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;And more&lt;/td&gt;
+                &lt;td colspan="2"&gt;With an escaped '|'&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+        &lt;caption&gt;Prototype table&lt;/caption&gt;
+    &lt;/table&gt;
+</pre>
+
+- サンプル入力
+
+    <pre>
+    |   Markdown   | Rendered HTML |
+    |--------------|---------------|
+    |    *Italic*  | *Italic*      | \
+    |              |               |
+    |    - Item 1  | - Item 1      | \
+    |    - Item 2  | - Item 2      |
+    |    ```python | ```python       \
+    |    .1 + .2   | .1 + .2         \
+    |    ```       | ```           |
+</pre>
+
+- 出力
+
+    割愛
+
+<!--
+
+    <pre>
+    &lt;table&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Markdown&lt;/th&gt;
+                &lt;th&gt;Rendered HTML&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;
+                    &lt;pre&gt;&lt;code&gt;*Italic*
+                    &lt;/code&gt;&lt;/pre&gt;
+                &lt;/td&gt;
+                &lt;td&gt;
+                    &lt;p&gt;&lt;em&gt;Italic&lt;/em&gt;&lt;/p&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;
+                    &lt;pre&gt;&lt;code&gt;- Item 1
+                    - Item 2&lt;/code&gt;&lt;/pre&gt;
+                &lt;/td&gt;
+                &lt;td&gt;
+                    &lt;ul&gt;
+                    &lt;li&gt;Item 1&lt;/li&gt;
+                    &lt;li&gt;Item 2&lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;
+                    &lt;pre&gt;&lt;code&gt;```python
+                    .1 + .2
+                    ```&lt;/code&gt;&lt;/pre&gt;
+                &lt;/td&gt;
+                &lt;td&gt;
+                    &lt;pre&gt;&lt;code&gt;.1 + .2
+                    &lt;/code&gt;&lt;/pre&gt;
+                &lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+</pre>
+
+-->
+
+- サンプル入力
+
+    <pre>
+    Stage | Direct Products | ATP Yields
+    ----: | --------------: | ---------:
+    Glycolysis | 2 ATP ||
+    ^^ | 2 NADH | 3--5 ATP |
+    Pyruvaye oxidation | 2 NADH | 5 ATP |
+    Citric acid cycle | 2 ATP ||
+    ^^ | 6 NADH | 15 ATP |
+    ^^ | 2 FADH2 | 3 ATP |
+    **30--32** ATP |||
+    [Net ATP yields per hexose]
+</pre>
+
+- 出力
+
+    割愛
+
+<!--
+
+    <pre>
+    &lt;table&gt;
+        &lt;caption&gt;Net ATP yields per hexose&lt;/caption&gt;
+        &lt;thead&gt;
+            &lt;tr&gt;
+                &lt;th&gt;Stage&lt;/th&gt;
+                &lt;th&gt;Direct Products&lt;/th&gt;
+                &lt;th&gt;ATP Yields&lt;/th&gt;
+            &lt;/tr&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td rowspan="2"&gt;Glycolysis&lt;/td&gt;
+                &lt;td colspan="2"&gt;2 ATP&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;2 NADH&lt;/td&gt;
+                &lt;td&gt;3–5 ATP&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;Pyruvaye oxidation&lt;/td&gt;
+                &lt;td&gt;2 NADH&lt;/td&gt;
+                &lt;td&gt;5 ATP&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td rowspan="3"&gt;Citric acid cycle&lt;/td&gt;
+                &lt;td colspan="2"&gt;2 ATP&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;6 NADH&lt;/td&gt;
+                &lt;td&gt;15 ATP&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;2 FADH2&lt;/td&gt;
+                &lt;td&gt;3 ATP&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td colspan="3"&gt;&lt;strong&gt;30–32&lt;/strong&gt; ATP&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+</pre>
+
+-->
+
+- サンプル入力
+
+    <pre>
+    |--|--|--|--|--|--|--|--|
+    |♜|  |♝|♛|♚|♝|♞|♜|
+    |  |♟|♟|♟|  |♟|♟|♟|
+    |♟|  |♞|  |  |  |  |  |
+    |  |♗|  |  |♟|  |  |  |
+    |  |  |  |  |♙|  |  |  |
+    |  |  |  |  |  |♘|  |  |
+    |♙|♙|♙|♙|  |♙|♙|♙|
+    |♖|♘|♗|♕|♔|  |  |♖|
+</pre>
+
+- 出力
+
+    割愛
+
+<!--
+
+    <pre>
+    &lt;table&gt;
+        &lt;tbody&gt;
+            &lt;tr&gt;
+                &lt;td&gt;♜&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♝&lt;/td&gt;
+                &lt;td&gt;♛&lt;/td&gt;
+                &lt;td&gt;♚&lt;/td&gt;
+                &lt;td&gt;♝&lt;/td&gt;
+                &lt;td&gt;♞&lt;/td&gt;
+                &lt;td&gt;♜&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♟&lt;/td&gt;
+                &lt;td&gt;♟&lt;/td&gt;
+                &lt;td&gt;♟&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♟&lt;/td&gt;
+                &lt;td&gt;♟&lt;/td&gt;
+                &lt;td&gt;♟&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;♟&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♞&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♗&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♟&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♙&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♘&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;♙&lt;/td&gt;
+                &lt;td&gt;♙&lt;/td&gt;
+                &lt;td&gt;♙&lt;/td&gt;
+                &lt;td&gt;♙&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♙&lt;/td&gt;
+                &lt;td&gt;♙&lt;/td&gt;
+                &lt;td&gt;♙&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+                &lt;td&gt;♖&lt;/td&gt;
+                &lt;td&gt;♘&lt;/td&gt;
+                &lt;td&gt;♗&lt;/td&gt;
+                &lt;td&gt;♕&lt;/td&gt;
+                &lt;td&gt;♔&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;&lt;/td&gt;
+                &lt;td&gt;♖&lt;/td&gt;
+            &lt;/tr&gt;
+        &lt;/tbody&gt;
+    &lt;/table&gt;
+</pre>
+
+-->
+
+## ルビ
+
+インライン要素を波括弧で括ると、ルビとして解釈されます。
+
+参考: https://www.npmjs.com/package/markdown-it-ruby
+
+- サンプル入力
+
+    <pre>
+    {ruby base|rubytext}
+</pre>
+
+- 出力
+
+    <pre>
+    &lt;ruby&gt;ruby base&lt;rt&gt;ruby text&lt;/rt&gt;&lt;/ruby&gt;
+</pre>
 
 ## markdown-it-toc-done-right
