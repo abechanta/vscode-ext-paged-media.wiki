@@ -103,6 +103,8 @@
 
 注釈ブロックは、各ページには配置されず、巻末に配置（後注）されます。
 
+参考: https://www.npmjs.com/package/markdown-it-footnote-conventional
+
 - サンプル入力
 
     <pre>
