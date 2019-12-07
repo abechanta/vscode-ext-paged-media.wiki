@@ -10,8 +10,6 @@
     <pre>
 </pre>
 
-## markdown-it-anchor
-
 ## CSS インライン属性
 
 ブロック要素・インライン要素の後に波括弧を追加すると、インライン指定された CSS 属性として解釈されます。
@@ -515,4 +513,42 @@
     &lt;ruby&gt;ruby base&lt;rt&gt;ruby text&lt;/rt&gt;&lt;/ruby&gt;
 </pre>
 
-## markdown-it-toc-done-right
+## 目次
+
+ブロック要素として [toc] とだけ記述すると、目次ブロックが自動生成されます。
+ドキュメント全体からヘッダー（h1、h2、h3）を抽出して、それぞれのヘッダーへのリンクが付加されます。
+リンクにスタイルを適用することで、ページ番号を表示することができます。
+
+個別のヘッダーに unnumbered クラスを付与することで、目次から除外することができます。
+unnumbered クラスを付与するには「CSS インライン属性」を使います。
+
+参考: https://www.npmjs.com/package/markdown-it-toc-done-right
+
+- サンプル入力
+
+    <pre>
+    # markdown-it rulezz!
+    
+    [toc]
+    ## with markdown-it-toc-done-right rulezz even more!
+</pre>
+
+- 出力（一部簡略）
+
+    <pre>
+    &lt;h1&gt;markdown-it rulezz!&lt;/h1&gt;
+    &lt;nav class="table-of-contents"&gt;
+        &lt;ol start="1"&gt;
+            &lt;li data-item-num="1"&gt;
+                &lt;a href="#markdown-it-rulezz-" title="#markdown-it-rulezz-"&gt;markdown-it rulezz!&lt;/a&gt;
+                &lt;ol start="1"&gt;
+                    &lt;li data-item-num="1"&gt;
+                        &lt;a href="#with-markdown-it-toc-done-right-rulezz-even-more-" title="#with-markdown-it-toc-done-right-rulezz-even-more-"&gt;with markdown-it-toc-done-right rulezz even more!&lt;/a&gt;
+                    &lt;/li&gt;
+                &lt;/ol&gt;
+            &lt;/li&gt;
+        &lt;/ol&gt;
+    &lt;/nav&gt;
+    &lt;h2&gt;with markdown-it-toc-done-right rulezz even more!&lt;/h2&gt;
+</pre>
+
