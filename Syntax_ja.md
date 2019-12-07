@@ -1,15 +1,3 @@
-工事中。
-
-- サンプル入力
-
-    <pre>
-</pre>
-
-- 出力
-
-    <pre>
-</pre>
-
 ## CSS インライン属性
 
 ブロック要素・インライン要素の後に波括弧を追加すると、インライン指定された CSS 属性として解釈されます。
@@ -162,9 +150,82 @@
     &lt;/div&gt;
 </pre>
 
-## markdown-it-for-inline
+## ハイパーリンク
 
-## markdown-it-include
+インライン要素として角括弧と丸括弧を組み合わせると、ハイパーリンクとして解釈されます。
+
+角括弧内はタイトルとして解釈されます。
+省略した場合は ref クラスが付与されます。
+ref クラスにスタイルを適用することで、リンク先タイトルを自動補完することができます。
+
+- サンプル入力
+
+    <pre>
+    [Link](http://www.example.com)
+</pre>
+
+- 出力
+
+    <pre>
+    &lt;p&gt;&lt;a href="http://www.example.com"&gt;Link&lt;/a&gt;&lt;/p&gt;
+</pre>
+
+- サンプル入力
+
+    <pre>
+    [Link][example]
+    
+    [example]: http://www.example.com
+</pre>
+
+- 出力
+
+    <pre>
+    &lt;p&gt;&lt;a href="http://www.example.com"&gt;Link&lt;/a&gt;&lt;/p&gt;
+</pre>
+
+- サンプル入力
+
+    <pre>
+    [][example]
+    
+    ## Good Example {data-alias=example}
+</pre>
+
+- 出力
+
+    <pre>
+    &lt;p&gt;&lt;a href="#good-example"&gt;Good Example&lt;/a&gt;&lt;/p&gt;
+    &lt;h2 id="#good-example" data-alias="example"&gt;Good Example&lt;/h2&gt;
+</pre>
+
+## ファイルの埋め込み
+
+インライン要素として、「画像の埋め込み」と同じ構文でタイトルに rel=content と指定すると、リンク先のファイルが埋め込まれます。
+リンク先のファイルから、さらにファイルの埋め込みをすることもできます。
+
+参考: https://github.com/abechanta/markdown-it-include
+
+- サンプル入力
+
+    <pre>
+    ![rel=content](extension.md)
+</pre>
+
+- サンプル入力 extension.md
+
+    ```
+    This is 1st item.
+    
+    This is 2nd item.
+    ```
+
+- 出力
+
+    <pre>
+    &lt;p&gt;This is 1st item.&lt;/p&gt;
+    &lt;p&gt;This is 2nd item.&lt;/p&gt;
+</pre>
 
 ## キーストローク
 
