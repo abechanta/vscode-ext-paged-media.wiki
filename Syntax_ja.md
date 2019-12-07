@@ -158,6 +158,9 @@
 省略した場合は ref クラスが付与されます。
 ref クラスにスタイルを適用することで、リンク先タイトルを自動補完することができます。
 
+ヘッダー（h1、h2、h3）にはアンカー（ユニークな id 名）が自動生成されますが、「CSS インライン属性」を使って別名を付与することもできます。
+アンカーは URL エンコードされているため、ヘッダー別名は「アルファベット以外の文字を含むヘッダー」を参照したい時に有益です。
+
 - サンプル入力
 
     <pre>
@@ -195,7 +198,7 @@ ref クラスにスタイルを適用することで、リンク先タイトル�
 - 出力
 
     <pre>
-    &lt;p&gt;&lt;a href="#good-example"&gt;Good Example&lt;/a&gt;&lt;/p&gt;
+    &lt;p&gt;&lt;a href="#good-example"&gt;&lt;/a&gt;&lt;/p&gt;
     &lt;h2 id="#good-example" data-alias="example"&gt;Good Example&lt;/h2&gt;
 </pre>
 
@@ -212,7 +215,7 @@ ref クラスにスタイルを適用することで、リンク先タイトル�
     ![rel=content](extension.md)
 </pre>
 
-- サンプル入力 extension.md
+- サンプルファイル extension.md
 
     ```
     This is 1st item.
