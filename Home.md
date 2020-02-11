@@ -8,3 +8,4 @@ Welcome to the vscode-ext-paged-media wiki!
     - [A5](https://github.com/abechanta/vscode-ext-paged-media/blob/master/examples/a5.css)
 - Format / Decoration
     - [Default](https://github.com/abechanta/vscode-ext-paged-media/blob/master/examples/format.css)
+    - [Minimal](https://github.com/abechanta/vscode-ext-paged-media/blob/master/examples/minimal.css)
