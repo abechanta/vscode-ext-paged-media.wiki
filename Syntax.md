@@ -1,1 +1,0 @@
-- [Syntax (ja)](Syntax_ja)
