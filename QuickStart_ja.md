@@ -62,7 +62,7 @@ index.md は、別の md ファイルと css ファイルを参照している�
 続けて index.md にカーソルがある状態で、Ctrl + Shift + V とタイプしてみましょう。
 Markdown Preview が開き、印刷ビューで表示されれば正常です。
 
-![Markdown Preview を開いたところ](200807.PNG)
+![Markdown Preview を開いたところ](https://github.com/abechanta/vscode-ext-paged-media/blob/master/media/preview1.png)
 
 ## 印刷用原稿をエクスポートする
 
@@ -191,7 +191,7 @@ diff 出力を提示しながら解説しましょう。
 見出し Webview API の後に {.running} を指定しています。
 これで柱（＝ランニングヘッダー、ページ余⽩に配置される章題）を処理しています。これはアノテーションとして不可欠です。
 
-![](200807-running.png)
+![柱の指定](https://github.com/abechanta/vscode-ext-paged-media/blob/master/media/preview2.png)
 
 （冒頭にコメントブロック @page を追加していますが、特に意味はありません）
 
@@ -214,7 +214,7 @@ diff 出力を提示しながら解説しましょう。
 コードブロックの前に「キャプション{.top-caption}」というブロックを挿入し、キャプションを指定しています。
 このときリスト番号の自動採番が機能します。
 
-![](200807-topcaption.png)
+![コードキャプション](https://github.com/abechanta/vscode-ext-paged-media/blob/master/media/preview3.png)
 
 リスト番号付きのキャプションがあることで、読みやすさが改善します。
 省略することも可能です。
@@ -241,7 +241,7 @@ diff 出力を提示しながら解説しましょう。
 図ブロックの後に「キャプション{.bottom-caption}」というブロックを挿入し、キャプションを指定しています。
 このとき図番号の自動採番が機能します。
 
-![](200807-bottomcaption.png)
+![図キャプション](https://github.com/abechanta/vscode-ext-paged-media/blob/master/media/preview4.png)
 
 図番号付きのキャプションがあることで、読みやすさが改善します。
 省略することも可能です。
