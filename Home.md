@@ -2,7 +2,10 @@ Welcome to the vscode-ext-paged-media wiki!
 
 # Directory
 
-- [Syntax](Syntax)
+- QuickStart
+    - [ja](QuickStart_ja)
+- Syntax
+    - [ja](Syntax_ja)
 - Form Factor
     - A4
         - [for latest](https://github.com/abechanta/vscode-ext-paged-media/blob/master/examples/a4.css)
