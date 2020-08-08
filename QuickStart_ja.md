@@ -66,8 +66,7 @@ Markdown Preview が開き、印刷ビューで表示されれば正常です。
 
 ## 印刷用原稿をエクスポートする
 
-続けて index.md にカーソルがある状態で、F1 または Ctrl + Shift + P とタイプして現れるコマンドパレットから "Paged View: Export in PDF Format" を選択してみましょう。
-あるいはコンテキストタイトルメニューから "Export in PDF Format" をクリックしてみましょう。
+続けて index.md にカーソルがある状態で、コマンドパレットから "Paged View: Export in PDF Format" を選択するか、あるいはコンテキストタイトルメニューから "Export in PDF Format" をクリックしてみましょう。
 トーストが表示されてエクスポートが始まります。
 
 トーストが赤い表示にならず、mybook1\index.pdf が出力されていれば正常です。
@@ -149,7 +148,7 @@ appendix.md がその原稿です。
 
 ## 原稿の執筆
 
-examples は本文が２つの章で構成されています。
+examples の本文は２つの章で構成されています。
 
 - cat-coding-revised.md
     - 原稿は [VS Code 開発者向けドキュメント](https://github.com/Microsoft/vscode-docs/blob/master/api/extension-guides/webview.md) から引用しています
@@ -163,9 +162,6 @@ diff 出力を提示しながら解説しましょう。
 ### セクションの開始
 
 ```diff
-*** C:/Users/abech/Documents/dev/vscode-ext-paged-media/examples/cat-coding.md	Thu Aug  6 23:36:22 2020
---- C:/Users/abech/Documents/dev/vscode-ext-paged-media/examples/cat-coding-revised.md	Thu Aug  6 23:36:22 2020
-***************
 *** 1,5 ****
 --- 1,14 ----
 + <!--
