@@ -68,7 +68,7 @@ Markdown Preview が開き、印刷ビューで表示されれば正常です。
 続けて index.md にカーソルがある状態で、コマンドパレットから "Paged View: Export in PDF Format" を選択するか、あるいはコンテキストタイトルメニューから "Export in PDF Format" をクリックしてみましょう。
 トーストが表示されてエクスポートが始まります。
 
-トーストが赤い表示にならず、mybook1\index.pdf が出力されていれば正常です。
+トーストが赤い表示にならず、C:\Users\abechanta\Documents\mybook1\index.pdf が出力されていれば正常です。
 
 ## 書籍としての体裁の調整
 
