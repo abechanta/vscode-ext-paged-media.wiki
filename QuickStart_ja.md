@@ -22,17 +22,16 @@ W3C Paged Media Viewer エクステンションは、本書執筆時点でプレ
 
 ```
 C:\Users\abechanta\Documents\mybook1\
+│  index.md
+│  preface.md
+│  cat-coding.md
+│  cat-coding-revised.md
+│  cat-coding-advanced.md
+│  appendix.md
+│
 │  a4.css
 │  a5.css
 │  format.css
-│
-│  index.md
-│  preface.md
-│  cat-coding-advanced.md
-│  cat-coding-revised.md
-│  appendix.md
-│
-│  cat-coding.md
 │
 ├─.vscode
 │      settings.json
