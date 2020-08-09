@@ -147,7 +147,7 @@ appendix.md がその原稿です。
 
 ## 原稿の執筆
 
-examples の本文は２つの章で構成されています。
+mybook1\ の本文は２つの章で構成されています。
 
 - cat-coding-revised.md
     - 原稿は [VS Code 開発者向けドキュメント](https://github.com/Microsoft/vscode-docs/blob/master/api/extension-guides/webview.md) から引用しています
