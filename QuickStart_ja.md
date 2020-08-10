@@ -55,12 +55,32 @@ Markdown Preview が開き、印刷ビューで表示されれば正常です。
 
 ![Markdown Preview を開いたところ](https://github.com/abechanta/vscode-ext-paged-media/blob/master/media/preview1.png)
 
+印刷ビューの表示にはページの自動割り付けが伴うため、少し待ち時間が掛かります。
+それに加えて VS Code のいくつかの便利機能が使えなくなるので、エクスポート前の体裁の確認に使いましょう。
+
 ## 印刷用原稿をエクスポートする
 
 続けて index.md にカーソルがある状態で、コマンドパレットから "Paged View: Export in PDF Format" を選択するか、あるいはコンテキストタイトルメニューから "Export in PDF Format" をクリックしてみましょう。
 トーストが表示されてエクスポートが始まります。
 
 トーストが赤い表示にならず、C:\Users\abechanta\Documents\mybook1\index.pdf が出力されていれば正常です。
+
+## 原稿を閲覧ビューで表示する
+
+cat-coding-revised.md を覗いてみましょう。
+ルートではない md ファイルをプレビューしようとすると、Markdown Preview の表示はいつもの閲覧ビューに戻ります。
+
+閲覧ビューでは VS Code の便利機能が使えるので、本文の執筆とマークアップの確認に使いましょう。
+
+印刷ビューとの違いは以下のとおりです。
+
+| |印刷ビュー|閲覧ビュー|
+|-|-|-|
+|いつ使えるか？|ルートの md ファイル|ルート以外の md ファイル|
+|主な用途|エクスポート前の体裁の確認|本文の執筆とマークアップの確認|
+|Paged View と Generated Content|使える|使えない|
+|ライブリロード機能|使えない|使える|
+|同期スクロール機能|使えない|使える|
 
 ## 書籍としての体裁の調整
 
