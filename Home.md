@@ -5,6 +5,6 @@ Welcome to the vscode-ext-paged-media wiki!
 # Directory
 
 - QuickStart
-    - [ja](../blob/master/examples/quickstart.md)
+    - [クイックスタート ja](../blob/master/examples/quickstart.md)
 - Syntax
-    - [ja](../blob/master/examples/syntax.md)
+    - [追加された構文 ja](../blob/master/examples/syntax.md)
